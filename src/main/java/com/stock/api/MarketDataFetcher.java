@@ -18,6 +18,8 @@ public class MarketDataFetcher {
         String encodedKey = URLEncoder.encode(instrumentKey, StandardCharsets.UTF_8);
         String url = "https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + encodedKey;
 
+        System.out.println("Fetching full quote for: " + encodedKey);
+        System.out.println("Instrument Key: " + instrumentKey);
         try (CloseableHttpClient client = HttpClients.createDefault()) {
             HttpGet get = new HttpGet(url);
             get.addHeader("Authorization", "Bearer " + token);

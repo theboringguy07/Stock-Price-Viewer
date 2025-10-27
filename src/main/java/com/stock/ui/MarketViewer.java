@@ -1,6 +1,7 @@
 package com.stock.ui;
 
 import com.stock.api.MarketDataFetcher;
+import com.stock.api.InstrumentKeyFetcher;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -87,7 +88,7 @@ public class MarketViewer extends JFrame {
         JLabel keyLabel = new JLabel("Instrument Key:");
         keyLabel.setForeground(COLOR_GRAY_TEXT);
 
-        instrumentKeyField = new JTextField("NSE_EQ|INE002A01018"); // Example key for RELIANCE
+        instrumentKeyField = new JTextField(""); // Example key for RELIANCE
         instrumentKeyField.putClientProperty("JComponent.roundRect", true);
 
         JButton fetchButton = new JButton("Fetch Data");
@@ -188,12 +189,13 @@ public class MarketViewer extends JFrame {
         plot.getRenderer().setSeriesPaint(0, COLOR_SERIES_LINE);
         plot.getRenderer().setSeriesStroke(0, new BasicStroke(2.0f));
 
-        plot.getDomainAxis().setTickLabelPaint(COLOR_GRAY_TEXT);
-        plot.getDomainAxis().setLabelPaint(COLOR_GRAY_TEXT);
-        plot.getRangeAxis().setTickLabelPaint(COLOR_GRAY_TEXT);
-        plot.getRangeAxis().setLabelPaint(COLOR_GRAY_TEXT);
+        plot.getDomainAxis().setTickLabelPaint(Color.WHITE);
+        plot.getDomainAxis().setLabelPaint(Color.WHITE);
 
         plot.setDomainAxis(new DateAxis("Time"));
+
+        plot.getRangeAxis().setTickLabelPaint(Color.WHITE);
+        plot.getRangeAxis().setLabelPaint(Color.WHITE);
 
         lineChart.getLegend().setBackgroundPaint(COLOR_PANEL);
         lineChart.getLegend().setItemPaint(COLOR_GRAY_TEXT);
@@ -207,7 +209,14 @@ public class MarketViewer extends JFrame {
     private void fetchAndDisplayData() {
         stopRealtimePolling(); // Stop any existing polling
 
-        currentInstrumentKey = instrumentKeyField.getText().trim().toUpperCase();
+
+        InstrumentKeyFetcher fetcher = new InstrumentKeyFetcher();
+
+        try {
+            currentInstrumentKey = fetcher.getInstrumentKey(instrumentKeyField.getText().trim().toUpperCase());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         if (currentInstrumentKey.isEmpty()) {
             lblStatus.setText("Status: Please enter an instrument key.");
             setHistoricalControlsEnabled(false); // Disable buttons if no key
@@ -228,6 +237,11 @@ public class MarketViewer extends JFrame {
         realtimeTimer.schedule(new TimerTask() {
             public void run() {
                 try {
+                    try {
+                        currentInstrumentKey = fetcher.getInstrumentKey(instrumentKeyField.getText().trim().toUpperCase());
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
                     String json = MarketDataFetcher.fetchFullQuote(currentInstrumentKey, token);
                     parseAndUpdaeUI(json);
                 } catch (Exception e) {
