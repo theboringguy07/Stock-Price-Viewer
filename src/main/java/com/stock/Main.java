@@ -7,7 +7,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 
 public class Main {
     public static void main(String[] args) {
-        final String ACCESS_TOKEN = "eyJ0eXAiOiJKV1QiLCJrZXlfaWQiOiJza192MS4wIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJLSzk5MDIiLCJqdGkiOiI2OGZlYzk4OTZmYzliMzVhNWEwNTFiYjQiLCJpc011bHRpQ2xpZW50IjpmYWxzZSwiaXNQbHVzUGxhbiI6dHJ1ZSwiaWF0IjoxNzYxNTI4MjAxLCJpc3MiOiJ1ZGFwaS1nYXRld2F5LXNlcnZpY2UiLCJleHAiOjE3NjE2MDI0MDB9.p_bGwusd5sKSMF6Ff2j3Z4x8u330jxszhx0vCkLkVnE";
+        final String ACCESS_TOKEN = "YOUR-UPSTOX_ACCESS_TOKEN";
 
         FlatDarkLaf.setup();
 
